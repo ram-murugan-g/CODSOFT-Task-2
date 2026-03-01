@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlowAI - Intelligent Workflow Automation</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #0f172a, #0b1120);
+        color: #e2e8f0;
+        line-height: 1.6;
+      }
+
+      /* Announcement Bar */
+      .top-bar {
+        background: linear-gradient(90deg, #7c3aed, #06b6d4);
+        text-align: center;
+        padding: 8px;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      /* Navbar */
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 8%;
+        backdrop-filter: blur(12px);
+        position: sticky;
+        top: 0;
+        background: rgba(15, 23, 42, 0.7);
+        z-index: 100;
+      }
+
+      nav h2 {
+        font-weight: 800;
+        background: linear-gradient(90deg, #7c3aed, #06b6d4);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 30px;
+      }
+
+      nav ul li a {
+        text-decoration: none;
+        color: #cbd5e1;
+        font-weight: 500;
+        transition: 0.3s;
+      }
+
+      nav ul li a:hover {
+        color: #06b6d4;
+      }
+
+      /* Hero */
+      .hero {
+        padding: 100px 8%;
+        text-align: center;
+      }
+
+      .hero h1 {
+        font-size: 56px;
+        font-weight: 800;
+        margin-bottom: 20px;
+        background: linear-gradient(90deg, #7c3aed, #06b6d4, #22d3ee);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .hero p {
+        max-width: 700px;
+        margin: auto;
+        color: #94a3b8;
+        font-size: 18px;
+      }
+
+      .hero-buttons {
+        margin-top: 40px;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+      }
+
+      .btn {
+        padding: 14px 32px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+        transition: 0.3s;
+      }
+
+      .primary {
+        background: linear-gradient(90deg, #7c3aed, #06b6d4);
+        color: white;
+      }
+
+      .primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(6, 182, 212, 0.4);
+      }
+
+      .secondary {
+        background: transparent;
+        border: 1px solid #7c3aed;
+        color: #7c3aed;
+      }
+
+      .secondary:hover {
+        background: #7c3aed;
+        color: white;
+      }
+
+      /* Trusted */
+      .trusted {
+        padding: 60px 8%;
+        text-align: center;
+        color: #64748b;
+      }
+
+      .logos {
+        margin-top: 30px;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 50px;
+      }
+
+      /* Features */
+      .features {
+        padding: 100px 8%;
+        text-align: center;
+      }
+
+      .features h2 {
+        font-size: 36px;
+        margin-bottom: 60px;
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+      }
+
+      .feature-card {
+        background: rgba(30, 41, 59, 0.6);
+        padding: 40px;
+        border-radius: 16px;
+        backdrop-filter: blur(15px);
+        transition: 0.4s;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-8px);
+        background: rgba(51, 65, 85, 0.8);
+      }
+
+      .feature-card h3 {
+        margin-bottom: 15px;
+        color: #22d3ee;
+      }
+
+      /* Stats */
+      .stats {
+        padding: 80px 8%;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 40px;
+        text-align: center;
+      }
+
+      .stat h3 {
+        font-size: 40px;
+        color: #06b6d4;
+      }
+
+      .stat p {
+        color: #94a3b8;
+      }
+
+      /* Pricing */
+      .pricing {
+        padding: 100px 8%;
+        text-align: center;
+      }
+
+      .pricing-grid {
+        margin-top: 60px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 40px;
+      }
+
+      .price-card {
+        background: rgba(30, 41, 59, 0.6);
+        padding: 50px 40px;
+        border-radius: 18px;
+        backdrop-filter: blur(20px);
+        transition: 0.4s;
+      }
+
+      .price-card:hover {
+        transform: scale(1.05);
+      }
+
+      .highlight {
+        border: 2px solid #06b6d4;
+      }
+
+      .price {
+        font-size: 36px;
+        margin: 20px 0;
+        color: #22d3ee;
+      }
+
+      /* Testimonials */
+      .testimonials {
+        padding: 100px 8%;
+        text-align: center;
+      }
+
+      .testimonial-grid {
+        margin-top: 50px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+      }
+
+      .testimonial {
+        background: rgba(30, 41, 59, 0.6);
+        padding: 30px;
+        border-radius: 16px;
+      }
+
+      /* FAQ */
+      .faq {
+        padding: 100px 8%;
+      }
+
+      .faq h2 {
+        text-align: center;
+        margin-bottom: 50px;
+      }
+
+      .faq-item {
+        margin-bottom: 20px;
+        padding: 20px;
+        background: rgba(30, 41, 59, 0.6);
+        border-radius: 10px;
+      }
+
+      /* CTA */
+      .cta {
+        padding: 100px 8%;
+        text-align: center;
+        background: linear-gradient(90deg, #7c3aed, #06b6d4);
+        color: white;
+      }
+
+      .cta h2 {
+        font-size: 36px;
+        margin-bottom: 20px;
+      }
+
+      /* Footer */
+      footer {
+        padding: 40px 8%;
+        text-align: center;
+        background: #0b1120;
+        color: #64748b;
+      }
+
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 40px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top-bar">
+      New: AI-powered predictive workflow engine launched 🚀
+    </div>
+
+    <nav>
+      <h2>FlowAI</h2>
+      <ul>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Resources</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+
+    <section class="hero">
+      <h1>Intelligent Workflow Automation for Modern Teams</h1>
+      <p>
+        Automate repetitive tasks, connect your favorite apps, and deploy
+        AI-powered workflows that scale with your business.
+      </p>
+      <div class="hero-buttons">
+        <button class="btn primary">Start Free Trial</button>
+        <button class="btn secondary">Book Demo</button>
+      </div>
+    </section>
+
+    <section class="trusted">
+      Trusted by 5,000+ teams worldwide
+      <div class="logos">
+        <span>Slack</span>
+        <span>HubSpot</span>
+        <span>Stripe</span>
+        <span>Notion</span>
+      </div>
+    </section>
+
+    <section class="features">
+      <h2>Why Choose FlowAI?</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>AI Decision Engine</h3>
+          <p>
+            Workflows adapt based on real-time data using intelligent prediction
+            models.
+          </p>
+        </div>
+        <div class="feature-card">
+          <h3>100+ Integrations</h3>
+          <p>
+            Seamlessly connect CRMs, databases, marketing tools, and cloud apps.
+          </p>
+        </div>
+        <div class="feature-card">
+          <h3>Drag & Drop Builder</h3>
+          <p>Create complex automations visually without writing code.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Enterprise Security</h3>
+          <p>End-to-end encryption, role-based access, and compliance-ready.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat">
+        <h3>98%</h3>
+        <p>Automation Accuracy</p>
+      </div>
+      <div class="stat">
+        <h3>50M+</h3>
+        <p>Tasks Automated</p>
+      </div>
+      <div class="stat">
+        <h3>4.9/5</h3>
+        <p>User Rating</p>
+      </div>
+    </section>
+
+    <section class="pricing">
+      <h2>Pricing Plans</h2>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>Starter</h3>
+          <div class="price">$19/mo</div>
+          <p>Basic automation features for small teams.</p>
+          <button class="btn primary">Choose Plan</button>
+        </div>
+
+        <div class="price-card highlight">
+          <h3>Pro</h3>
+          <div class="price">$49/mo</div>
+          <p>Advanced AI workflows and unlimited integrations.</p>
+          <button class="btn primary">Choose Plan</button>
+        </div>
+
+        <div class="price-card">
+          <h3>Enterprise</h3>
+          <div class="price">Custom</div>
+          <p>Dedicated support and custom AI solutions.</p>
+          <button class="btn primary">Contact Sales</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials">
+      <h2>What Our Users Say</h2>
+      <div class="testimonial-grid">
+        <div class="testimonial">
+          <p>"FlowAI reduced our manual workload by 60%."</p>
+          <strong>- Product Manager</strong>
+        </div>
+        <div class="testimonial">
+          <p>"The AI workflows improved our operational efficiency."</p>
+          <strong>- Operations Lead</strong>
+        </div>
+        <div class="testimonial">
+          <p>"Clean UI and powerful automation capabilities."</p>
+          <strong>- Startup Founder</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <strong>Is coding required?</strong>
+        <p>No, the drag-and-drop builder allows no-code workflow creation.</p>
+      </div>
+      <div class="faq-item">
+        <strong>Do you offer free trial?</strong>
+        <p>Yes, a 14-day free trial is available.</p>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2>Ready to Automate Your Business?</h2>
+      <button class="btn secondary">Create Your Free Account</button>
+    </section>
+
+    <footer>© 2026 FlowAI. All rights reserved.</footer>
+  </body>
+</html>
